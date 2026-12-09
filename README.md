@@ -1,12 +1,22 @@
-# Script2Toon Free
+# YouTube Agent Skills
 
-A free static 2D storyboard and animation prototype. No account, API key, paid credits, or backend is required.
+Project-local installation of [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill), licensed under MIT.
 
-## Run
-Open index.html in a modern desktop browser. Paste a script, separate scenes with blank lines, then choose Create storyboard. Edit each scene, preview, and export a WebM recording.
+Eleven skills are installed in `.claude/skills/` for use with Claude Code:
+`/yt-script`, `/yt-package`, `/yt-edit`, `/yt-comment`, `/yt-plan`, `/yt-viral`, `/yt-retention`, `/yt-shorts`, `/yt-seo`, `/yt-chapters`, and `/yt-audit`.
 
-## Deploy
-The included GitHub Actions workflow publishes this repository to GitHub Pages. If needed, open Settings → Pages and select GitHub Actions as the source.
+The Python helper scripts use Python 3 and the standard library. From this repository root, for example:
 
-## Limitations
-This is not a generative-AI animator. Scene suggestions use simple text rules, characters are drawn procedurally, and gestures/mouth movement are basic. It does not provide phoneme-accurate lip sync, AI voice generation, or direct MP4 export. WebM recording depends on browser support.
+```powershell
+python .claude/skills/yt-script/hookscore.py --hook "Your opening line"
+python .claude/skills/yt-package/title.py --title "Video title" --thumb "Thumbnail text"
+python .claude/skills/yt-chapters/chapters.py transcript.srt
+```
+
+Copy `templates/voice.md` to `~/.claude/youtube/voice.md` and fill it in to personalize writing.
+
+**Important:** These are YouTube planning, writing, and analysis skills. They do not create cartoon animation, generate voiceovers, render videos, or publish to YouTube. They do not run as a website. The previous Script2Toon website and GitHub Pages workflow were replaced at your request.
+
+Nothing is published automatically. Review outputs and upload them yourself.
+
+See [LICENSE](LICENSE). Original project: https://github.com/Jakeschincariol/youtube-agent-skill
